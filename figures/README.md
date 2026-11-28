@@ -33,4 +33,6 @@ The three CSVs in `data/` are aggregates of the RIR transfer logs: monthly or qu
 
 `market_dollars.py`, `hyper_quarterly.py` and `registry_volume.py` rebuild the CSVs from a SQLite table of all five RIRs' transfer logs (`transfers`, one row per transfer, within and between registries). That table is not published here. They also need `org_lists.json`, which lists the hyperscaler names to match and the transfers to exclude as not being sales. That file is kept out of the repository; `org_lists.example.json` shows its format.
 
+[`legacy_coverage.md`](legacy_coverage.md) checks how each registry's log covers legacy space (with `legacy_coverage.py`). In short, RIPE NCC legacy sales recorded only as database updates are missing, so RIPE volume is a floor.
+
 "Market transfers" means registry resource transfers, excluding mergers and acquisitions, moves where sender and recipient share a first word, and the listed non-sales. Leases do not appear in the logs, and a dealer's stock is counted when it arrives and again when it is sold on.
